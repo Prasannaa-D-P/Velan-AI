@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Velan AI - Voice Assistant for Farmers. Get help with crops, dairy, mushrooms, and market prices in your language.">
+    <title>Velan AI - Voice Assistant for Farmers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="background-animation">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="https://pub-141831e61e69445289222976a15b6fb3.r2.dev/Image_to_url_V2/IMG_20251207_114151-removebg-preview-imagetourl.cloud-1769810921026-pzpnpt.png"
+                        alt="Velan AI Logo">
+                </div>
+                <div class="logo-text">
+                    <h1>Velan AI</h1>
+                    <span>Voice Assistant for Farmers</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="language-indicator" id="languageIndicator">
+                    <span class="lang-dot"></span>
+                    <span class="lang-text">English</span>
+                </div>
+                <button class="settings-btn" id="settingsBtn" title="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <img src="https://pub-141831e61e69445289222976a15b6fb3.r2.dev/Image_to_url_V2/IMG_20251207_114151-removebg-preview-imagetourl.cloud-1769810921026-pzpnpt.png"
+                            alt="Velan AI Welcome Icon">
+                    </div>
+                    <h2>Welcome to Velan AI</h2>
+                    <p>Your trusted farming companion. Ask me about crops, dairy, mushrooms, or market prices in your
+                        language.</p>
+                    <div class="supported-languages">
+                        <span class="lang-tag">English</span>
+                        <span class="lang-tag">தமிழ்</span>
+                        <span class="lang-tag">हिन्दी</span>
+                        <span class="lang-tag">తెలుగు</span>
+                        <span class="lang-tag">മലയാളം</span>
+                        <span class="lang-tag">ಕನ್ನಡ</span>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-action" data-message="What crops grow well in winter?">
+                            <span class="qa-icon">🌾</span>
+                            <span>Crop advice</span>
+                        </button>
+                        <button class="quick-action" data-message="How to take care of dairy cows?">
+                            <span class="qa-icon">🐄</span>
+                            <span>Dairy tips</span>
+                        </button>
+                        <button class="quick-action" data-message="Tell me about mushroom farming">
+                            <span class="qa-icon">🍄</span>
+                            <span>Mushrooms</span>
+                        </button>
+                        <button class="quick-action" data-message="What are today's vegetable prices?">
+                            <span class="qa-icon">💰</span>
+                            <span>Market prices</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="messages-wrapper" id="messagesWrapper">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Voice Visualizer (appears when recording) -->
+        <div class="voice-visualizer" id="voiceVisualizer">
+            <div class="visualizer-content">
+                <div class="visualizer-avatar">
+                    <img src="https://pub-141831e61e69445289222976a15b6fb3.r2.dev/Image_to_url_V2/IMG_20251207_114151-removebg-preview-imagetourl.cloud-1769810921026-pzpnpt.png"
+                        alt="Velan">
+                </div>
+                <div class="sound-waves">
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                    <div class="wave"></div>
+                </div>
+                <p class="listening-text">Listening...</p>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="input-container">
+            <div class="input-wrapper">
+                <div class="text-input-group">
+                    <input type="text" id="textInput" placeholder="Type your message or tap the mic to speak..."
+                        autocomplete="off">
+                    <button class="send-btn" id="sendBtn" disabled title="Send message">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z" />
+                        </svg>
+                    </button>
+                </div>
+                <button class="mic-btn" id="micBtn" title="Hold to speak">
+                    <div class="mic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" y1="19" x2="12" y2="23" />
+                            <line x1="8" y1="23" x2="16" y2="23" />
+                        </svg>
+                    </div>
+                    <div class="mic-pulse"></div>
+                </button>
+            </div>
+            <p class="input-hint">Hold the microphone button to speak</p>
+        </footer>
+
+        <!-- Audio Player (hidden) -->
+        <audio id="audioPlayer" style="display: none;"></audio>
+
+        <!-- Settings Modal -->
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Settings</h3>
+                    <button class="close-modal" id="closeSettings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <div class="setting-group">
+                        <label>Voice Response</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="voiceResponseToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Auto-play Response Audio</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="autoPlayToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Server URL</label>
+                        <input type="text" id="serverUrl" class="setting-input" value="http://localhost:8000">
+                    </div>
+                    <div class="setting-actions">
+                        <button class="btn-secondary" id="clearChat">Clear Chat</button>
+                        <button class="btn-primary" id="saveSettings">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Status -->
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
